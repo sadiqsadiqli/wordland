@@ -30,10 +30,11 @@ export const COURSES: { name: string; tone?: 'hot' | 'ink'; text: string }[] = [
   { name: 'CV və Interview', text: 'Yaxşı iş tapmısan, CV-n isə hələ ingiliscə deyil? Onu birlikdə yazaq, sonra da müsahibə suallarına cavab verməyi məşq edək.' },
 ];
 
+// say: kartın üzərinə gələndə danışıq balonunda görünən söz
 export const TEACHERS = [
-  { name: 'Ləman', role: 'Situational English proqramının yaradıcısı', bubble: 'url(#ga)', letter: '#17120e' },
-  { name: 'Səbinə', role: 'İngilis dilini əylənərək öyrədir', bubble: 'url(#go)', letter: '#fff' },
-  { name: 'Bahadur', role: 'Native müəllimdir', bubble: '#17120e', letter: '#fff' },
+  { name: 'Ləman', role: 'Situational English proqramının yaradıcısı', say: 'Tapşırığı etmisən? Etməmisənsə, narahat olma, gəl birlikdə baxaq.', bubble: 'url(#ga)', letter: '#17120e' },
+  { name: 'Səbinə', role: 'İngilis dilini əylənərək öyrədir', say: 'Əvvəl çörəyini ye, sonra Present Perfect. Ac qarına qrammatika olmaz!', bubble: 'url(#go)', letter: '#fff' },
+  { name: 'Bahadur', role: 'Native müəllimdir', say: 'Xaricdə heç kim məndən qayda soruşmadı. Just speak, you’ll be fine!', bubble: '#17120e', letter: '#fff' },
 ];
 
 export const REVIEWS = [
