@@ -28,12 +28,10 @@ import { TEACHERS, wa } from '../lib/site';
 .te__say{position:absolute;right:16px;top:50%;width:min(60cqw,300px);padding:14px 16px;border-radius:20px 20px 20px 4px;background:#fff;color:var(--ink);font-size:16px;font-weight:600;line-height:1.35;box-shadow:0 14px 30px -16px rgb(120 60 0/.55);opacity:0;visibility:hidden;transform:translateY(-50%) scale(.4);transform-origin:0 100%;transition:opacity .2s,transform .45s var(--spring),visibility 0s .2s}
 .te__say::before{content:"";position:absolute;left:-13px;bottom:0;width:20px;height:18px;background:#fff;clip-path:path("M20 0C18 9 10 16 0 18h20Z")}
 .te__txt{padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px;flex:1}.te h3{font-size:28px;transition:color .25s var(--ease)}.te__txt p{color:var(--mute);margin-bottom:12px}.te .btn{margin-top:auto}
-/* Üzərinə gələndə (və ya düymə fokusda olanda) hərf kənara çəkilir, müəllim "danışır" */
-.te article:hover,.te article:focus-within{box-shadow:var(--shadow)}.te article:hover{transform:translateY(-6px)}.te article:hover h3{color:var(--txt)}
-.te article:is(:hover,:focus-within) .te__b{transform:translateX(calc(-50cqw + 92px)) scale(.56) rotate(-6deg)}
-.te article:is(:hover,:focus-within) .te__say{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .2s .1s,transform .5s .1s var(--spring)}
-/* Telefonda hover yoxdur: balon həmişə açıqdır */
-@media(hover:none){.te .te__b{transform:translateX(calc(-50cqw + 92px)) scale(.56) rotate(-6deg)}.te .te__say{opacity:1;visibility:visible;transform:translateY(-50%)}}
-@container (max-width:300px){.te article .te__say{font-size:14px;padding:11px 13px;right:10px;width:64cqw}.te article:is(:hover,:focus-within) .te__b{transform:translateX(calc(-50cqw + 88px)) scale(.4) rotate(-6deg)}}
+/* Üzərinə gələndə (telefonda ekranın ortasına çatanda, .is-mid) hərf kənara çəkilir, müəllim "danışır" */
+.te article:is(:hover,:focus-within,.is-mid){box-shadow:var(--shadow)}.te article:is(:hover,.is-mid){transform:translateY(-6px)}.te article:is(:hover,.is-mid) h3{color:var(--txt)}
+.te article:is(:hover,:focus-within,.is-mid) .te__b{transform:translateX(calc(-50cqw + 92px)) scale(.56) rotate(-6deg)}
+.te article:is(:hover,:focus-within,.is-mid) .te__say{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .2s .1s,transform .5s .1s var(--spring)}
+@container (max-width:300px){.te article .te__say{font-size:14px;padding:11px 13px;right:10px;width:64cqw}.te article:is(:hover,:focus-within,.is-mid) .te__b{transform:translateX(calc(-50cqw + 88px)) scale(.4) rotate(-6deg)}}
 @media(max-width:860px){.te{grid-template-columns:minmax(0,1fr)}}
 </style>

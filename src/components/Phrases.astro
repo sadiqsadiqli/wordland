@@ -24,5 +24,5 @@ import { phrasesOfDay } from '../lib/phrases';
 #ifadeler{background:var(--gp)}.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
 .ph div{background:var(--paper);border-radius:22px 22px 22px 0;padding:24px}.ph b{font-size:25px;line-height:1.1;letter-spacing:-.02em;display:block}.ph span{display:block;margin:8px 0 14px;color:var(--txt);font-weight:700}.ph em{font-style:normal;color:var(--mute)}
 @media(max-width:980px){.ph{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.ph{grid-template-columns:minmax(0,1fr)}}
-.ph div{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}.ph div:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:var(--shadow)}
+.ph div{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}.ph div:is(:hover,.is-mid){transform:translateY(-6px) rotate(-1deg);box-shadow:var(--shadow)}
 </style>

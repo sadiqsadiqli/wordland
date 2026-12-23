@@ -21,5 +21,5 @@ import { wa } from '../lib/site';
 .fix{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px;color:var(--ink)}.fix p{flex:1 1 380px;font-weight:700;font-size:20px;line-height:1.35}
 @media(max-width:1000px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
 .sk article{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}.sk svg{transition:transform .5s var(--spring)}
-.sk article:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.sk article:hover svg{transform:scale(1.14) rotate(-6deg)}
+.sk article:is(:hover,.is-mid){transform:translateY(-6px);box-shadow:var(--shadow)}.sk article:is(:hover,.is-mid) svg{transform:scale(1.14) rotate(-6deg)}
 </style>

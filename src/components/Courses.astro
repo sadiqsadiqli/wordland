@@ -43,5 +43,5 @@ import { COURSES, courseMessage, wa } from '../lib/site';
 .seg__pill{position:absolute;inset:5px 50% 5px 5px;border-radius:12px;background:var(--ink);transition:transform .35s var(--ease)}.seg:has([data-f=online][aria-pressed=true]) .seg__pill{transform:translateX(100%)}
 .card{border:1px solid transparent;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
 .card h3{transition:color .25s var(--ease)}
-.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.card:not(.hot,.ink):hover{border-color:#ffc46b}.card:not(.hot,.ink):hover h3{color:var(--txt)}.card.ink:hover h3{color:#ffb63f}
+.card:is(:hover,.is-mid){transform:translateY(-6px);box-shadow:var(--shadow)}.card:not(.hot,.ink):is(:hover,.is-mid){border-color:#ffc46b}.card:not(.hot,.ink):is(:hover,.is-mid) h3{color:var(--txt)}.card.ink:is(:hover,.is-mid) h3{color:#ffb63f}
 </style>
