@@ -1,14 +1,25 @@
 ---
-import { INSTAGRAM, PHRASES } from '../lib/site';
+import { INSTAGRAM } from '../lib/site';
+import { phrasesOfDay } from '../lib/phrases';
 ---
 <section class="band" id="ifadeler"><div class="in">
   <h2 class="reveal">Bu gün bunlardan birini işlət</h2>
   <div class="ph">
-    {PHRASES.map((p, i) => <div class="reveal" style={`--i:${i}`}><b lang="en">{p.en}</b><span>{p.az}</span><em lang="en">{p.ex}</em></div>)}
+    {phrasesOfDay().map(([en, az, ex], i) => <div class="reveal" data-phrase style={`--i:${i}`}><b lang="en">{en}</b><span>{az}</span><em lang="en">{ex}</em></div>)}
   </div>
-  <p class="note">Belə ifadələri Instagram-da da paylaşırıq: <a href={INSTAGRAM} target="_blank" rel="noopener">@wordland_az</a></p>
+  <p class="note">Sabah burada başqa dörd ifadə olacaq. Instagram-da da paylaşırıq: <a href={INSTAGRAM} target="_blank" rel="noopener">@wordland_az</a></p>
 </div></section>
-
+<script>
+  import { phrasesOfDay } from '../lib/phrases';
+  // Səhifə hansı gün açılsa, həmin günün ifadələri görünür
+  const cards = document.querySelectorAll<HTMLElement>('[data-phrase]');
+  const update = () => phrasesOfDay().forEach((p, i) => {
+    cards[i]?.querySelectorAll('b, span, em').forEach((el, k) => { el.textContent = p[k]; });
+  });
+  update();
+  // Səhifə gecədən açıq qalıbsa, qayıdanda yenilənsin
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+</script>
 <style is:global>
 #ifadeler{background:var(--gp)}.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
 .ph div{background:var(--paper);border-radius:22px 22px 22px 0;padding:24px}.ph b{font-size:25px;line-height:1.1;letter-spacing:-.02em;display:block}.ph span{display:block;margin:8px 0 14px;color:var(--txt);font-weight:700}.ph em{font-style:normal;color:var(--mute)}
