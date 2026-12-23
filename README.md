@@ -1,12 +1,20 @@
 # Wordland.az
 
-Wordland ingilis dili kursunun veb saytı.
+Wordland ingilis dili kursunun veb saytı. [Astro](https://astro.build) ilə qurulub.
 
 Sayt: https://sadiqsadiqli.github.io/wordland/
 
-- `index.html`: saytın özü. Mətnlər, test sualları və dizayn bu fayldadır.
-- `logo/`: SVG və PNG formatında logolar.
+## Nəyi harada dəyişmək olar
 
-Kompüterdə baxmaq üçün `index.html` faylını brauzerdə aç. Əlavə quraşdırma lazım deyil.
+- `src/lib/site.ts`: WhatsApp nömrəsi, kurslar, müəllimlər, suallar, rəylər
+- `src/lib/levels.ts`: səviyyə testinin sualları
+- `src/components/`: saytın bölmələri
+- `src/styles/global.css`: rənglər, düymələr, ümumi animasiyalar
+- `public/logo/`: logolar
 
-WhatsApp nömrəsi `index.html` faylındakı `TEL` dəyişənində yazılıb.
+## Kompüterdə açmaq
+
+    npm install
+    npm run dev
+
+`main` budağına dəyişiklik gələndə sayt GitHub Actions ilə özü yenilənir.
