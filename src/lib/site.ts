@@ -36,13 +36,6 @@ export const TEACHERS = [
   { name: 'Bahadur', role: 'Native müəllimdir', bubble: '#17120e', letter: '#fff' },
 ];
 
-export const PHRASES = [
-  { en: 'put up with', az: 'dözmək', ex: 'I can’t put up with this noise.' },
-  { en: 'could have', az: 'edə bilərdin, amma etmədin', ex: 'You could have called me.' },
-  { en: 'should have', az: 'etməli idin, amma etməmisən', ex: 'You should have told me earlier.' },
-  { en: 'must have', az: 'yəqin ki, etmisən', ex: 'You must have forgotten.' },
-];
-
 export const REVIEWS = [
   { text: '“Möhtəşəm tədris və gülərüz komanda.”', from: '“Niyə məhz Wordland?” videosuna şərh' },
   { text: '“İlk dəfə belə gözəl izah gördüm.”', from: 'Səbinə müəllimin film dərsinə şərh' },
