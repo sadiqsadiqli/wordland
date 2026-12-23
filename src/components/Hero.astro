@@ -5,12 +5,13 @@ import { wa, TYPED } from '../lib/site';
 <section class="hero">
   <h1 class="rise">İngiliscə başa düşürsən, amma danışa bilmirsən?</h1>
   <p class="hero__type rise" style="--i:1"><span class="sr-only">Gəl, ingiliscə danışaq.</span><span aria-hidden="true">Gəl, <span class="type" id="type" data-words={JSON.stringify(TYPED)}>{TYPED[0]}</span><i class="caret"></i></span></p>
-  <p class="hero__lead rise" style="--i:2">Qaydaları bilirsən, sözləri də bilirsən, söhbət başlayanda isə dilin tutulur. Bunu birlikdə düzəldərik. Dərslərimiz Bakıda da var, online da.</p>
-  <div class="cta rise" style="--i:3">
+  <p class="hero__lead rise" style="--i:2">Qaydaları bilirsən, sözləri də bilirsən, söhbət başlayanda isə dilin tutulur. Bunu birlikdə düzəldərik.</p>
+  <p class="hero__form rise" style="--i:3">Dərslərimiz <strong>həm əyani</strong>, <strong>həm də online</strong> keçirilir.</p>
+  <div class="cta rise" style="--i:4">
     <a class="btn" href={wa('Salam! Wordland-da dərslərə başlamaq istəyirəm. Mənə hansı kurs uyğundur?')} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa" /></svg>WhatsApp-da yaz</a>
     <a class="btn line" href="#test">Səviyyəmi yoxla</a>
   </div>
-  <div class="hero__art rise" style="--i:4"><Landscape /></div>
+  <div class="hero__art rise" style="--i:5"><Landscape /></div>
 </section>
 <script>
   // Yazı makinası effekti: sözlər növbə ilə yazılıb silinir
@@ -36,6 +37,7 @@ import { wa, TYPED } from '../lib/site';
 .type{background:linear-gradient(120deg,#e88900,#cf5c00);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .caret{display:inline-block;width:3px;height:1.05em;margin-left:5px;vertical-align:-.15em;border-radius:2px;background:var(--or);animation:blink 1s steps(1) infinite}
 .hero__lead{max-width:56ch;margin:12px auto 0;font-size:clamp(17px,1.6vw,19px);color:#4b3d33}
+.hero__form{margin:14px auto 0;line-height:1.9;font-size:clamp(18px,1.8vw,22px);font-weight:500}.hero__form strong{font-weight:800;padding:2px 10px 4px;border-radius:10px 10px 10px 0;background:var(--go);white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .rise{animation:rise .9s calc(var(--i,0)*.09s) var(--ease) both}
 html.is-loading .rise{animation-play-state:paused}
 .land{display:block;width:calc(100% + 10vw + 36px);margin:-6px calc(-5vw - 18px) 0;height:clamp(330px,39vw,560px)}
