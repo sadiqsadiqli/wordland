@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import Loader from '../components/Loader.astro';
+import Sprite from '../components/Sprite.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingButtons from '../components/FloatingButtons.astro';
+import { asset } from '../lib/site';
+
+const title = 'Wordland dil kursu';
+const description = 'Bakıda və online ingilis dili kursu: IELTS, Pre-IELTS, General English, Situational English, doktorantura, magistratura və abituriyent hazırlığı. Qarabağ 97A.';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL(asset('/logo/og.png'), Astro.site);
+---
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#fff4e6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <script is:inline>
+      (() => {
+        const de = document.documentElement;
+        de.classList.add('js');
+        let seen = false;
+        try { seen = sessionStorage.getItem('wlLoader') === '1'; sessionStorage.setItem('wlLoader', '1'); } catch (e) {}
+        if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        de.classList.add('is-loading');
+        const t0 = Date.now();
+        const finish = () => {
+          if (de.classList.contains('loader-done')) return;
+          de.classList.add('loader-done');
+          setTimeout(() => de.classList.remove('is-loading', 'loader-done'), 500);
+        };
+        addEventListener('load', () => setTimeout(finish, Math.max(0, 1900 - (Date.now() - t0))));
+        setTimeout(finish, 4000);
+      })();
+    </script>
+  </head>
+  <body>
+    <Sprite />
+    <Loader />
+    <canvas id="bgnet" aria-hidden="true"></canvas>
+    <a class="skip sr-only" href="#top">Məzmuna keç</a>
+    <Header />
+    <main id="top"><slot /></main>
+    <Footer />
+    <FloatingButtons />
+    <script>
+      import { startBgNet } from '../scripts/bgnet';
+      const net = document.getElementById('bgnet');
+      if (net instanceof HTMLCanvasElement) startBgNet(net);
+
+      // Bölmələr ekrana girəndə açılır; sonra sinif silinir ki, kartların hover hərəkəti gecikməsin
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target as HTMLElement;
+        io.unobserve(el);
+        el.classList.add('is-in');
+        setTimeout(() => el.classList.remove('reveal', 'is-in'), 1500);
+      }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
