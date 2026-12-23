@@ -1,0 +1,25 @@
+---
+import { wa } from '../lib/site';
+---
+<section class="band" id="ielts"><div class="in">
+<h2 class="reveal">IELTS verənlərə bunlar tanış gələcək</h2>
+<p class="lead reveal">Hamısını imtahandan əvvəl dərsdə yaşayırıq ki, imtahan günü təəccüblənməyəsən.</p>
+<div class="sk">
+<article class="reveal" style="--i:0"><svg viewBox="0 0 52 52"><path d="M6 10h40v26H26L14 46V36H6Z" fill="url(#go)"/><path d="M15 19h22M15 27h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><h3>Speaking</h3><q>Cavabı bilirəm, amma bir kəlmə deyə bilmirəm.</q><p>İki dəqiqə dayanmadan danışmağın öz üsulu var. Göstəririk, sonra da çoxlu məşq edirik.</p></article>
+<article class="reveal" style="--i:1"><svg viewBox="0 0 52 52"><path d="M8 32v-6a18 18 0 0 1 36 0v6" fill="none" stroke="#17120e" stroke-width="5"/><rect x="4" y="28" width="12" height="18" rx="5" fill="url(#go)"/><rect x="36" y="28" width="12" height="18" rx="5" fill="url(#go)"/></svg><h3>Listening</h3><q>Bir sözü qaçırdım, sonra harada olduğumu bilmədim.</q><p>Olur. Əsas odur ki, həmin suala ilişib qalmayasan, növbətiyə keçəsən.</p></article>
+<article class="reveal" style="--i:2"><svg viewBox="0 0 52 52"><path d="M4 10c8-3 15-2 22 3v31c-7-5-14-6-22-3Z" fill="url(#go)"/><path d="M48 10c-8-3-15-2-22 3v31c7-5 14-6 22-3Z" fill="url(#ga)"/></svg><h3>Reading</h3><q>20 dəqiqə qalıb, mən hələ 14-cü sualdayam.</q><p>Saatı qoyuruq qabağımıza və hər mətnə nə qədər vaxt ayırmağı məşq edirik.</p></article>
+<article class="reveal" style="--i:3"><svg viewBox="0 0 52 52"><rect x="6" y="6" width="32" height="40" rx="5" fill="url(#ga)"/><path d="M13 17h18M13 25h12" stroke="#17120e" stroke-width="4" stroke-linecap="round"/><path d="m24 40 2-9 16-16 7 7-16 16Z" fill="url(#go)"/></svg><h3>Writing</h3><q>Bu mövzuda Azərbaycan dilində də heç nə bilmirəm.</q><p>Mövzu yad olsa da, iki-üç fikir tapıb onları səliqəli yazmağı öyrənirsən.</p></article>
+</div>
+<div class="fix reveal"><p>Səviyyən hələ çatmırsa, narahat olma. Pre-IELTS-dən başlayarıq.</p><a class="btn dark" href={wa(`Salam! IELTS-ə hazırlaşmaq istəyirəm. Əvvəlcə səviyyəmə baxa bilərsiniz?`)} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa" /></svg>IELTS üçün yaz</a></div>
+</div></section>
+
+<style is:global>
+#ielts{background:var(--go)}#ielts h2{max-width:20ch}#ielts .lead{color:var(--ink)}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.sk article{background:var(--paper);border-radius:24px 24px 24px 0;padding:24px}.sk svg{width:52px;height:52px;display:block;margin-bottom:18px}
+.sk q{display:block;quotes:"“" "”";color:var(--mute);margin:10px 0 14px}.sk b{display:block;line-height:1.35}
+.fix{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px;color:var(--ink)}.fix p{flex:1 1 380px;font-weight:700;font-size:20px;line-height:1.35}
+@media(max-width:1000px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
+.sk article{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}.sk svg{transition:transform .5s var(--spring)}
+.sk article:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.sk article:hover svg{transform:scale(1.14) rotate(-6deg)}
+</style>

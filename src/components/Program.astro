@@ -1,0 +1,29 @@
+---
+
+---
+<section class="band" id="proqram"><div class="in prog">
+<div><h2 class="reveal">Bizdə dərslər necə keçir?</h2>
+<ol class="road">
+<li class="reveal" style="--i:0"><h3>Əvvəlcə tanış oluruq</h3><p>Səviyyənə baxırıq, ingilis dilinin sənə nə üçün lazım olduğunu soruşuruq.</p></li>
+<li class="reveal" style="--i:1"><h3>Kursunu seçirik</h3><p>Sənə hansı uyğundursa, onu deyirik. Vaxtını da nəzərə alırıq.</p></li>
+<li class="reveal" style="--i:2"><h3>Dərsə gəlirsən</h3><p>Filmə baxırıq, söhbət edirik, səhv edirik, gülürük. Elə yadda qalan da bunlar olur.</p></li>
+<li class="reveal" style="--i:3"><h3>Danışmağa başlayırsan</h3><p>Kimi imtahana gedir, kimi müsahibəyə, kimi də səfərdə tərcüməçisiz gəzir.</p></li>
+</ol></div>
+<div class="pr reveal"><h3>Niyə məhz belə öyrədirik?</h3>
+<dl>
+<dt>Qaydanı bilmək hələ danışmaq deyil</dt><dd>Present Perfect-i izah edə bilirsən, amma söhbətdə işlətmirsənsə, deməli, hələ sənin deyil. Ona görə hər qaydanı danışaraq möhkəmləndiririk.</dd>
+<dt>Yazdığın sözlər dəftərdə qalmasın</dt><dd>Dəftərə baxmadan xatırlamağa çalışanda söz daha yaxşı yadda qalır. Buna “retrieval practice” deyirlər, dərsdə tez-tez edirik.</dd>
+<dt>Dostla bir cür, müdirlə başqa cür</dt><dd>Hansı sözü harada demək lazım olduğunu da öyrənirsən.</dd>
+<dt>Oxuduğunu danış, dinlədiyini yaz</dt><dd>Dörd bacarığı bir dərsdə işlədirik, çünki həyatda da hamısı birdən lazım olur.</dd>
+</dl></div>
+</div></section>
+
+<style is:global>
+.prog{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:start}
+.road{list-style:none;margin:34px 0 0;padding:0}.road li{position:relative;padding:0 0 30px 62px}
+.road li::before{content:"";position:absolute;left:0;top:0;width:40px;height:40px;background:var(--go);border-radius:50% 50% 50% 0}.road li::after{content:"";position:absolute;left:18px;top:48px;bottom:8px;border-left:4px dotted var(--amber)}.road li:last-child::after{display:none}.road li:last-child{padding-bottom:0}.road li:last-child::before{background:var(--ink)}
+.road p{color:var(--mute);margin-top:6px}
+.pr{background:var(--gp);border-radius:32px 32px 32px 0;padding:clamp(24px,3.4vw,44px)}.pr dl{margin:20px 0 0}.pr dt{font-weight:800;font-size:20px;padding-top:16px;border-top:2px solid #f3bd80;margin-top:16px}.pr dt:first-child{border:0;margin:0;padding:0}.pr dd{margin:4px 0 0;color:#4b3d33}
+@media(max-width:900px){.prog{grid-template-columns:minmax(0,1fr)}}
+.road li::before{transition:transform .45s var(--spring)}.road li:hover::before{transform:scale(1.15) rotate(-8deg)}.road h3{transition:color .25s var(--ease)}.road li:hover h3{color:var(--txt)}
+</style>

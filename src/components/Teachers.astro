@@ -1,0 +1,29 @@
+---
+import { TEACHERS, wa } from '../lib/site';
+---
+<section class="band" id="muellimler"><div class="in">
+  <h2 class="reveal">Səni bu müəllimlər gözləyir</h2>
+  <div class="te">
+    {TEACHERS.map((t, i) => (
+      <article class="reveal" style={`--i:${i}`}>
+        <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="230" fill="url(#gp)" /><path d="M0 180c90-40 190-34 270-8s100 10 130 0v58H0Z" fill="#ffcf87" />
+          <g class="te__b"><path d="M138 206c8-14 12-24 13-38a88 88 0 1 1 40 22c-18 12-34 16-53 16Z" fill={t.bubble} /><text x="207" y="145" fill={t.letter}>{t.name[0]}</text></g>
+        </svg>
+        <div><h3>{t.name} müəllim</h3><p>{t.role}</p>
+          <a class="btn line" href={wa(`Salam! ${t.name} müəllimin dərsinə yazılmaq istəyirəm. Yer var?`)} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa" /></svg>Dərsinə yazıl</a></div>
+      </article>
+    ))}
+  </div>
+</div></section>
+
+<style is:global>
+#muellimler{background:var(--paper-t)}.te{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
+.te article{border-radius:28px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column}.te article>svg{display:block;width:100%;height:auto}.te article>svg text{font:800 104px var(--font);text-anchor:middle}
+.te div{padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px;flex:1}.te h3{font-size:28px}.te p{color:var(--mute);margin-bottom:12px}.te .btn{margin-top:auto}
+@media(max-width:860px){.te{grid-template-columns:minmax(0,1fr)}.te article{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.te article>svg{height:100%;object-fit:cover}}
+@media(max-width:480px){.te article{display:flex}}
+.te article{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}.te article:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.te h3{transition:color .25s var(--ease)}.te article:hover h3{color:var(--txt)}
+.te__b{transform-origin:150px 200px;transition:transform .6s var(--spring)}.te article:hover .te__b{transform:rotate(-7deg) scale(1.06)}
+</style>

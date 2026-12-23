@@ -1,0 +1,11 @@
+---
+import { REVIEWS } from '../lib/site';
+---
+<section class="band" id="reyler"><div class="in"><h2 class="reveal">Instagram-da bizə yazıblar</h2>
+  <div class="rv">{REVIEWS.map((r, i) => <blockquote class="reveal" style={`--i:${i}`}>{r.text}<footer>{r.from}</footer></blockquote>)}</div>
+</div></section>
+
+<style is:global>
+#reyler{background:var(--ga)}.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}.rv blockquote{margin:0;font-weight:700;font-size:clamp(21px,2.1vw,27px);line-height:1.3;letter-spacing:-.01em}.rv footer{font-weight:400;font-size:16px;letter-spacing:0;margin-top:12px}
+@media(max-width:860px){.rv{grid-template-columns:minmax(0,1fr)}}
+</style>

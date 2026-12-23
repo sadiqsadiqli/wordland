@@ -1,0 +1,23 @@
+---
+import { wa } from '../lib/site';
+---
+<div class="fab">
+  <button class="fab__top" id="toTop" type="button" aria-label="Yuxarı qayıt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg></button>
+  <a class="fab__wa" href={wa('Salam! Saytınızdan yazıram, bir sualım var.')} target="_blank" rel="noopener" aria-label="WhatsApp-da yaz"><svg aria-hidden="true"><use href="#wa" /></svg></a>
+</div>
+<script>
+  const top = document.getElementById('toTop')!;
+  const onScroll = () => top.classList.toggle('is-on', scrollY > 600);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+</script>
+<style is:global>
+  .fab { position: fixed; right: 18px; bottom: 18px; z-index: 20; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .fab__wa { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50% 50% 0 50%; background: #fff; color: #128c4b; box-shadow: 0 0 0 3px var(--ink); transition: transform .3s var(--spring); }
+  .fab__wa svg { width: 32px; height: 32px; fill: currentColor; }
+  .fab__wa:hover { transform: scale(1.09) rotate(-6deg); }
+  .fab__top { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--go); color: var(--ink); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .3s, visibility .3s, transform .3s var(--ease); }
+  .fab__top.is-on { opacity: 1; visibility: visible; transform: none; }
+  .fab__top.is-on:hover { transform: translateY(-3px); }
+</style>

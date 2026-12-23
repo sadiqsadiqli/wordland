@@ -1,0 +1,21 @@
+---
+// Yüklənmə ekranı: qlobus fırlanır, ad soldan sağa yazılır, papaq yuxarıdan düşür.
+// Sessiyada bir dəfə göstərilir; "hərəkəti azalt" seçiləndə göstərilmir.
+import Logo from './Logo.astro';
+---
+<div class="loader" aria-hidden="true"><Logo id="l" /></div>
+<style is:global>
+  .loader { display: none; }
+  html.is-loading { overflow: hidden; }
+  html.is-loading .loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 9999; background: var(--cream); color: var(--ink); transition: opacity .5s ease, visibility .5s; }
+  html.loader-done .loader { opacity: 0; visibility: hidden; }
+  .loader svg { width: min(380px, 72vw); height: auto; overflow: visible; }
+  .loader .wl__globe { animation: l-globe .8s var(--spring) both; }
+  .loader .wl__word { animation: l-word .9s .35s var(--ease) both; }
+  .loader .wl__cap { animation: l-cap .65s 1.05s var(--spring) both; }
+  .loader .wl__dot { transform-origin: 858px 605px; animation: l-dot .4s 1.3s var(--spring) both; }
+  @keyframes l-globe { from { opacity: 0; transform: scale(.2) rotate(-240deg); } }
+  @keyframes l-word { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -2% -20% 0); } }
+  @keyframes l-cap { from { opacity: 0; transform: translateY(-120px) rotate(-24deg); } }
+  @keyframes l-dot { from { transform: scale(0); } }
+</style>

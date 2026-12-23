@@ -1,0 +1,24 @@
+---
+
+---
+<section class="band" id="test"><div class="in tw">
+<div class="reveal"><h2>Görək səviyyən nə yerdədir</h2><p class="lead">Səviyyəni seç, 10 sualı həll et, nəticəni elə burada gör. Hansını seçəcəyini bilmirsənsə, A2-dən başla. Dəqiq səviyyəni isə müəllim səninlə danışandan sonra deyəcək.</p></div>
+<div class="quiz reveal" id="quiz" aria-live="polite"></div>
+</div></section>
+<script>import '../scripts/quiz';</script>
+<style is:global>
+#test{background:var(--ink);color:#fff}.tw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,90px);align-items:center}#test .lead{color:#e2d3c6}
+.quiz{background:var(--paper);color:var(--ink);border-radius:32px 32px 0 32px;padding:clamp(22px,3vw,40px);min-height:430px;display:flex;flex-direction:column}
+.bar{height:10px;border-radius:10px;background:var(--gp);overflow:hidden}.bar i{display:block;height:100%;background:var(--go);border-radius:10px;transition:width .25s}
+.quiz .n{color:var(--mute);margin:12px 0 18px}.quiz h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:20px;line-height:1.25}
+.op{display:grid;gap:10px}.op button{text-align:left;min-height:52px;padding:12px 18px;border:2px solid #f0d2ac;border-radius:14px;background:#fff;font:500 17px var(--font);color:var(--ink);cursor:pointer}.op button:hover{border-color:var(--or);background:var(--cream)}
+.quiz [tabindex]:focus{outline:0}.lvs{display:grid;gap:10px}.lvs button{display:flex;align-items:center;gap:18px;text-align:left;min-height:64px;padding:10px 18px;border:2px solid #f0d2ac;border-radius:16px;background:#fff;color:var(--ink);font:400 15px/1.35 var(--font);cursor:pointer}.lvs button:hover{border-color:var(--or);background:var(--cream)}.lvs b{font-size:28px;font-weight:800;color:var(--big);background:linear-gradient(120deg,#f09a00,#dc6400);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:46px;flex:none}.lvs strong{display:block;font-size:17px}
+.bk{margin-top:auto;padding-top:14px}.bk button{border:0;background:none;padding:10px 0;min-height:44px;font:500 16px var(--font);color:var(--mute);text-decoration:underline;cursor:pointer}
+.err{margin-top:14px;border-bottom:0}.err summary{font-size:17px;padding:12px 40px 12px 0}.err summary::after{top:2px}.err ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.err b{color:var(--txt)}.err small{display:block;color:var(--mute);font-size:15px}
+.lv{font-size:76px;font-weight:800;line-height:1;color:var(--big);background:linear-gradient(120deg,#f09a00,#dc6400);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:max-content;margin:6px 0 12px}.quiz .cta{justify-content:flex-start}
+@media(max-width:900px){.tw{grid-template-columns:minmax(0,1fr)}}
+.quiz__in{display:flex;flex-direction:column;flex:1;animation:qin .4s var(--ease)}@keyframes qin{from{opacity:0;transform:translateX(18px)}}
+.lvs button,.op button{transition:transform .25s var(--ease),border-color .2s,background .2s,box-shadow .25s var(--ease)}
+.lvs button:hover,.op button:hover{transform:translateX(6px);box-shadow:0 8px 20px -14px rgb(120 60 0/.6)}
+.lvs button::after{content:"→";margin-left:auto;font-size:20px;color:var(--txt);opacity:0;transform:translateX(-8px);transition:.25s var(--ease)}.lvs button:hover::after{opacity:1;transform:none}
+</style>

@@ -1,0 +1,13 @@
+---
+import { FAQ } from '../lib/site';
+---
+<section class="band" id="suallar"><div class="in fa"><h2 class="reveal">Ən çox soruşulanlar</h2><div class="reveal">
+  {FAQ.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+</div></div></section>
+
+<style is:global>
+.fa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}details{border-bottom:2px solid #f3d3a8}summary{cursor:pointer;font-weight:700;font-size:20px;padding:20px 44px 20px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:30px;font-weight:500;color:var(--txt)}details[open] summary::after{content:"–"}details p{padding:0 40px 22px 0;color:var(--mute)}
+@media(max-width:860px){.fa{grid-template-columns:minmax(0,1fr)}}
+summary{transition:color .2s,padding .25s var(--ease)}summary:hover{color:var(--txt);padding-left:8px}summary::after{transition:transform .3s var(--ease)}summary:hover::after{transform:scale(1.2)}
+@supports (interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}details[open]::details-content{height:auto}}
+</style>

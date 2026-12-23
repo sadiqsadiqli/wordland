@@ -1,0 +1,17 @@
+---
+import Logo from './Logo.astro';
+import { INSTAGRAM } from '../lib/site';
+---
+<footer class="ftr"><div class="in">
+  <a class="logo" href="#top" aria-label="Wordland, səhifənin əvvəli"><Logo id="f" tagline /></a>
+  <div class="ftr__links"><a href="#kurslar">Kurslar</a><a href="#proqram">Proqram</a><a href="#suallar">Suallar</a><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></div>
+  <span>© {new Date().getFullYear()} Wordland</span>
+</div></footer>
+<style is:global>
+  .ftr { background: var(--ink); color: #fff; padding: 44px max(5vw, 18px) 100px; }
+  .ftr .in { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between; }
+  .ftr .logo { color: #fff; } .ftr .logo svg { height: 66px; }
+  .ftr__links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .ftr__links a { text-decoration: none; background: linear-gradient(#ffb63f, #ffb63f) 0 100% / 0 2px no-repeat; padding: 4px 0; transition: background-size .3s var(--ease), color .2s; }
+  .ftr__links a:hover { color: #ffb63f; background-size: 100% 2px; }
+</style>

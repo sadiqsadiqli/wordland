@@ -1,0 +1,48 @@
+---
+import { COURSES, MAP, TEL_TEXT, wa } from '../lib/site';
+---
+<section class="band" id="elaqe"><div class="in ct">
+  <div class="reveal"><h2>Yolun bu tərəflərə düşsə, gəl</h2>
+    <p class="ad"><b>Qarabağ 97A, Bakı</b>Heydər Əliyev Mərkəzinin yanı, Təhsil Muzeyi tərəf</p>
+    <p><strong>Metro ilə gəlirsənsə</strong></p><div class="mt"><span>Nərimanov</span><span>Gənclik</span><span>28 May</span></div>
+    <div class="cta left"><a class="btn dark" href={wa('Salam! Kurslarınız haqqında bir az məlumat almaq istəyirəm.')} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa" /></svg>{TEL_TEXT}</a><a class="btn line" target="_blank" rel="noopener" href={MAP}>Xəritədə aç</a></div>
+  </div>
+  <form id="f" class="reveal" style="--i:1"><h3>Bizə iki kəlmə yaz</h3>
+    <label for="ad">Adın nədir?<input id="ad" autocomplete="given-name" required maxlength="60" /></label>
+    <label for="kurs">Hansı kurs?<select id="kurs">{COURSES.map((c) => <option>{c.name}</option>)}<option>Səviyyə analizi</option></select></label>
+    <div class="two"><label for="forma">Əyani, ya online?<select id="forma"><option>əyani</option><option>online</option></select></label>
+      <label for="vaxt">Sənə nə vaxt rahatdır?<select id="vaxt"><option>səhər</option><option>günorta</option><option>axşam</option><option>fərqi yoxdur</option></select></label></div>
+    <a class="btn" id="send" role="button" href={wa('Salam! Kursa yazılmaq istəyirəm.')} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa" /></svg>WhatsApp-da göndər</a>
+    <small id="msg" role="status">Düyməni basanda WhatsApp açılacaq, mesaj orada hazır olacaq.</small></form>
+</div></section>
+<script>
+  import { wa } from '../lib/site';
+  const val = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+  const form = document.getElementById('f') as HTMLFormElement;
+  const send = document.getElementById('send') as HTMLAnchorElement;
+  const name = document.getElementById('ad') as HTMLInputElement;
+  const update = () => { send.href = wa(`Salam! Mən ${val('ad') || '…'}. “${val('kurs')}” üçün yazıram, ${val('forma')} oxumaq istəyirəm. Mənə rahat olan vaxt: ${val('vaxt')}.`); };
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  update();
+  send.addEventListener('click', (e) => {
+    update();
+    if (val('ad')) return;
+    e.preventDefault();
+    document.getElementById('msg')!.textContent = 'Adını yazmağı unutdun.';
+    name.classList.remove('shake'); void name.offsetWidth; name.classList.add('shake');
+    name.focus();
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); send.click(); });
+</script>
+<style is:global>
+#elaqe{background:var(--go)}.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.ad{font-size:20px;line-height:1.45;margin:24px 0}.ad b{font-size:clamp(26px,3vw,36px);line-height:1.15;display:block;letter-spacing:-.02em}
+.mt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 26px}.mt span{background:var(--ink);color:#fff;border-radius:12px 12px 12px 0;padding:8px 14px;font-weight:700}
+form{background:var(--paper);border-radius:32px 32px 0 32px;padding:clamp(22px,3vw,40px);display:grid;gap:16px}label{display:grid;gap:6px;font-weight:700}
+input,select{width:100%;min-height:52px;border:2px solid #f0d2ac;border-radius:14px;background:#fff;color:var(--ink);font:400 17px var(--font);padding:0 14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}form small{font-size:15px;color:var(--mute)}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}@media(max-width:440px){.two{grid-template-columns:minmax(0,1fr)}}
+.cta.left{justify-content:flex-start}.mt span{transition:transform .3s var(--spring)}.mt span:hover{transform:translateY(-3px)}
+input,select{transition:border-color .2s,box-shadow .2s}input:hover,select:hover{border-color:#ffc46b}input:focus,select:focus{outline:0;border-color:var(--or);box-shadow:0 0 0 4px rgb(255 154 26/.25)}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+</style>

@@ -1,0 +1,47 @@
+---
+import { COURSES, courseMessage, wa } from '../lib/site';
+---
+<section class="band" id="kurslar"><div class="in">
+  <div class="head reveal">
+    <div><h2>İngilis dili sənə nə üçün lazımdır?</h2><p class="lead">İmtahan, iş, səfər, ya da sadəcə özün üçün. Aşağıdan seç, qərar verə bilmirsənsə, bizə yaz.</p></div>
+    <div class="seg" role="group" aria-label="Dərs forması"><i class="seg__pill" aria-hidden="true"></i><button type="button" aria-pressed="true" data-f="əyani">Əyani</button><button type="button" aria-pressed="false" data-f="online">Online</button></div>
+  </div>
+  <div class="cards">
+    {COURSES.map((c, i) => (
+      <article class:list={['card', 'reveal', c.tone]} style={`--i:${i % 3}`}>
+        <h3>{c.name}</h3>
+        <p>{c.text}</p>
+        <a class="btn" data-course={c.name} href={wa(courseMessage(c.name, 'əyani'))} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa" /></svg>Yazılmaq istəyirəm</a>
+      </article>
+    ))}
+  </div>
+  <p class="note reveal">Qiymətləri və dərs saatlarını WhatsApp-da deyirik. Düyməni bas, seçdiyin paketin adı mesajda hazır olacaq.</p>
+</div></section>
+<script>
+  import { courseMessage, wa } from '../lib/site';
+  const btns = document.querySelectorAll<HTMLButtonElement>('.seg button');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const form = b.dataset.f!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLAnchorElement>('[data-course]').forEach((a) => { a.href = wa(courseMessage(a.dataset.course!, form)); });
+    const sel = document.getElementById('forma') as HTMLSelectElement | null;
+    if (sel) { sel.value = form; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+  }));
+</script>
+<style is:global>
+#kurslar{background:var(--paper-t)}
+.head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.seg{display:flex;background:var(--gp);padding:5px;border-radius:16px}.seg button{border:0;background:none;font:700 16px var(--font);color:var(--ink);min-height:44px;padding:0 20px;border-radius:12px;cursor:pointer}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
+.card{background:var(--cream);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.card.hot{background:var(--ga)}.card.ink{background:var(--ink);color:#fff}
+.card h3{font-size:27px}.card p{margin-bottom:10px}
+.card .btn{margin-top:auto}.card.hot .btn{background:var(--ink);color:#fff}.card.ink .btn{background:#fff;color:var(--ink)}
+.note{margin-top:22px;color:var(--mute)}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1}}
+.seg{position:relative}.seg button{position:relative;flex:1;min-width:96px;transition:color .25s var(--ease)}.seg [aria-pressed=true]{background:none}
+.seg__pill{position:absolute;inset:5px 50% 5px 5px;border-radius:12px;background:var(--ink);transition:transform .35s var(--ease)}.seg:has([data-f=online][aria-pressed=true]) .seg__pill{transform:translateX(100%)}
+.card{border:1px solid transparent;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
+.card h3{transition:color .25s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.card:not(.hot,.ink):hover{border-color:#ffc46b}.card:not(.hot,.ink):hover h3{color:var(--txt)}.card.ink:hover h3{color:#ffb63f}
+</style>
