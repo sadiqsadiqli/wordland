@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light;--cream:#fff4e6;--paper:#fffdfa;--ink:#17120e;--mute:#5f5148;--or:#f4480b;--btn:#cf3700;--amber:#ffa12e;--peach:#ffdcb3}
+:root{color-scheme:light;--cream:#fff4e6;--paper:#fffdfa;--ink:#17120e;--mute:#5f5148;--or:#ff8c0a;--btn:#ff8c0a;--txt:#b45a00;--big:#e27200;--amber:#ffbf57;--peach:#ffdcb3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.55 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
@@ -21,8 +21,8 @@ h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.025em;text-w
 h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:22px;letter-spacing:-.015em}p{margin:0}a{color:inherit}
 .band{padding:clamp(56px,7vw,104px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
 .lead{color:var(--mute);max-width:60ch;margin-top:16px;font-size:18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:0;border-radius:14px;background:var(--btn);color:#fff;font:700 16px/1.2 Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
-.btn:hover{background:#a92c00}.btn.dark{background:var(--ink)}.btn.dark:hover{background:#3a2d24}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:0;border-radius:14px;background:var(--btn);color:var(--ink);font:700 16px/1.2 Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:#ffa53d}.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#3a2d24}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
 .btn svg{width:20px;height:20px;fill:currentColor;flex:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -35,7 +35,7 @@ h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:22px;letter-spacing:-.015em}p{m
 header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid #f0dcc3}
 header .in{display:flex;align-items:center;gap:26px;height:72px;padding-inline:max(18px,0px);max-width:1276px}
 .logo{display:block;flex:none}.logo svg{display:block;height:42px;width:auto}
-nav{display:flex;gap:22px;margin-left:auto}nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0}nav a:hover{color:var(--btn)}
+nav{display:flex;gap:22px;margin-left:auto}nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0}nav a:hover{color:var(--txt)}
 #menu{display:none;margin-left:auto;width:48px;height:48px;border:0;border-radius:14px;background:var(--peach);cursor:pointer;padding:14px 13px}
 #menu i{display:block;height:3px;border-radius:3px;background:var(--ink)}#menu i+i{margin-top:5px}
 @media(max-width:940px){#menu{display:block}header .btn{display:none}
@@ -65,10 +65,10 @@ nav{display:none;position:absolute;top:73px;left:0;right:0;background:var(--crea
 <div class="cta"><a class="btn" data-m="Salam! Wordland-da dərslərə başlamaq istəyirəm. Mənə hansı kurs uyğundur?"><svg><use href="#wa"/></svg>WhatsApp-da yaz</a><a class="btn line" href="#test">Səviyyəmi yoxla</a></div>
 <svg class="land" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Narıncı təpələrdə ağac kimi bitən danışıq buludları: Listening, Reading, Writing, Speaking">
 <defs>
-<linearGradient id="h1" x2="0" y2="1"><stop stop-color="#ffc877"/><stop offset="1" stop-color="#ffb04a"/></linearGradient>
-<linearGradient id="h2" x2="0" y2="1"><stop stop-color="#ffa12e"/><stop offset="1" stop-color="#fb7d16"/></linearGradient>
-<linearGradient id="h3" x2="0" y2="1"><stop stop-color="#f9640f"/><stop offset="1" stop-color="#e23f04"/></linearGradient>
-<linearGradient id="sn" x2="0" y2="1"><stop stop-color="#ff6a26"/><stop offset="1" stop-color="#f4480b"/></linearGradient>
+<linearGradient id="h1" x2="0" y2="1"><stop stop-color="#ffdca3"/><stop offset="1" stop-color="#ffcb7a"/></linearGradient>
+<linearGradient id="h2" x2="0" y2="1"><stop stop-color="#ffbd55"/><stop offset="1" stop-color="#ffa42e"/></linearGradient>
+<linearGradient id="h3" x2="0" y2="1"><stop stop-color="#ff9d24"/><stop offset="1" stop-color="#ff8500"/></linearGradient>
+<linearGradient id="sn" x2="0" y2="1"><stop stop-color="#ffab38"/><stop offset="1" stop-color="#ff8a05"/></linearGradient>
 </defs>
 <circle cx="720" cy="262" r="150" fill="#ffd79e"/><circle cx="720" cy="262" r="104" fill="url(#sn)"/>
 <g fill="#fff" opacity=".85"><path d="M150 150h170a26 26 0 0 0 0-52 44 44 0 0 0-82-14 34 34 0 0 0-60 14h-28a26 26 0 0 0 0 52Z"/><path d="M1150 118h150a22 22 0 0 0 0-44 38 38 0 0 0-70-12 30 30 0 0 0-52 12h-28a22 22 0 0 0 0 44Z"/></g>
@@ -99,7 +99,7 @@ nav{display:none;position:absolute;top:73px;left:0;right:0;background:var(--crea
 .card.hot{background:var(--amber)}.card.ink{background:var(--ink);color:#fff}
 .card h3{font-size:27px}.card p{margin-bottom:10px}.card ul{margin:0 0 8px;padding:0;list-style:none;display:grid;gap:8px}.card li{padding-left:26px;position:relative}
 .card li::before{content:"";position:absolute;left:0;top:.42em;width:13px;height:13px;background:var(--or);border-radius:50% 50% 50% 0}.card.hot li::before{background:var(--ink)}
-.card .btn{margin-top:auto}.card.ink .btn{background:#fff;color:var(--ink)}
+.card .btn{margin-top:auto}.card.hot .btn{background:var(--ink);color:#fff}.card.ink .btn{background:#fff;color:var(--ink)}
 .note{margin-top:22px;color:var(--mute)}
 @media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1}}
 </style>
@@ -122,10 +122,10 @@ nav{display:none;position:absolute;top:73px;left:0;right:0;background:var(--crea
 <h2>IELTS verənlərə bunlar tanış gələcək</h2>
 <p class="lead">Hamısını imtahandan əvvəl dərsdə yaşayırıq ki, imtahan günü təəccüblənməyəsən.</p>
 <div class="sk">
-<article><svg viewBox="0 0 52 52"><path d="M6 10h40v26H26L14 46V36H6Z" fill="#f4480b"/><path d="M15 19h22M15 27h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><h3>Speaking</h3><q>Cavabı bilirəm, amma bir kəlmə deyə bilmirəm.</q><p>İki dəqiqə dayanmadan danışmağın öz üsulu var. Göstəririk, sonra da çoxlu məşq edirik.</p></article>
-<article><svg viewBox="0 0 52 52"><path d="M8 32v-6a18 18 0 0 1 36 0v6" fill="none" stroke="#17120e" stroke-width="5"/><rect x="4" y="28" width="12" height="18" rx="5" fill="#f4480b"/><rect x="36" y="28" width="12" height="18" rx="5" fill="#f4480b"/></svg><h3>Listening</h3><q>Bir sözü qaçırdım, sonra harada olduğumu bilmədim.</q><p>Olur. Əsas odur ki, həmin suala ilişib qalmayasan, növbətiyə keçəsən.</p></article>
-<article><svg viewBox="0 0 52 52"><path d="M4 10c8-3 15-2 22 3v31c-7-5-14-6-22-3Z" fill="#f4480b"/><path d="M48 10c-8-3-15-2-22 3v31c7-5 14-6 22-3Z" fill="#ffa12e"/></svg><h3>Reading</h3><q>20 dəqiqə qalıb, mən hələ 14-cü sualdayam.</q><p>Saatı qoyuruq qabağımıza və hər mətnə nə qədər vaxt ayırmağı məşq edirik.</p></article>
-<article><svg viewBox="0 0 52 52"><rect x="6" y="6" width="32" height="40" rx="5" fill="#ffa12e"/><path d="M13 17h18M13 25h12" stroke="#17120e" stroke-width="4" stroke-linecap="round"/><path d="m24 40 2-9 16-16 7 7-16 16Z" fill="#f4480b"/></svg><h3>Writing</h3><q>Bu mövzuda Azərbaycan dilində də heç nə bilmirəm.</q><p>Mövzu yad olsa da, iki-üç fikir tapıb onları səliqəli yazmağı öyrənirsən.</p></article>
+<article><svg viewBox="0 0 52 52"><path d="M6 10h40v26H26L14 46V36H6Z" fill="#ff8c0a"/><path d="M15 19h22M15 27h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><h3>Speaking</h3><q>Cavabı bilirəm, amma bir kəlmə deyə bilmirəm.</q><p>İki dəqiqə dayanmadan danışmağın öz üsulu var. Göstəririk, sonra da çoxlu məşq edirik.</p></article>
+<article><svg viewBox="0 0 52 52"><path d="M8 32v-6a18 18 0 0 1 36 0v6" fill="none" stroke="#17120e" stroke-width="5"/><rect x="4" y="28" width="12" height="18" rx="5" fill="#ff8c0a"/><rect x="36" y="28" width="12" height="18" rx="5" fill="#ff8c0a"/></svg><h3>Listening</h3><q>Bir sözü qaçırdım, sonra harada olduğumu bilmədim.</q><p>Olur. Əsas odur ki, həmin suala ilişib qalmayasan, növbətiyə keçəsən.</p></article>
+<article><svg viewBox="0 0 52 52"><path d="M4 10c8-3 15-2 22 3v31c-7-5-14-6-22-3Z" fill="#ff8c0a"/><path d="M48 10c-8-3-15-2-22 3v31c7-5 14-6 22-3Z" fill="#ffbf57"/></svg><h3>Reading</h3><q>20 dəqiqə qalıb, mən hələ 14-cü sualdayam.</q><p>Saatı qoyuruq qabağımıza və hər mətnə nə qədər vaxt ayırmağı məşq edirik.</p></article>
+<article><svg viewBox="0 0 52 52"><rect x="6" y="6" width="32" height="40" rx="5" fill="#ffbf57"/><path d="M13 17h18M13 25h12" stroke="#17120e" stroke-width="4" stroke-linecap="round"/><path d="m24 40 2-9 16-16 7 7-16 16Z" fill="#ff8c0a"/></svg><h3>Writing</h3><q>Bu mövzuda Azərbaycan dilində də heç nə bilmirəm.</q><p>Mövzu yad olsa da, iki-üç fikir tapıb onları səliqəli yazmağı öyrənirsən.</p></article>
 </div>
 <div class="fix"><p>Səviyyən hələ çatmırsa, narahat olma. Pre-IELTS-dən başlayarıq.</p><a class="btn dark" data-m="Salam! IELTS-ə hazırlaşmaq istəyirəm. Əvvəlcə səviyyəmə baxa bilərsiniz?"><svg><use href="#wa"/></svg>IELTS üçün yaz</a></div>
 </div></section>
@@ -161,10 +161,10 @@ nav{display:none;position:absolute;top:73px;left:0;right:0;background:var(--crea
 .bar{height:10px;border-radius:10px;background:var(--peach);overflow:hidden}.bar i{display:block;height:100%;background:var(--or);border-radius:10px;transition:width .25s}
 .quiz .n{color:var(--mute);margin:12px 0 18px}.quiz h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:20px;line-height:1.25}
 .op{display:grid;gap:10px}.op button{text-align:left;min-height:52px;padding:12px 18px;border:2px solid #f0d2ac;border-radius:14px;background:#fff;font:500 17px Onest,system-ui,sans-serif;color:var(--ink);cursor:pointer}.op button:hover{border-color:var(--or);background:var(--cream)}
-.quiz [tabindex]:focus{outline:0}.lvs{display:grid;gap:10px}.lvs button{display:flex;align-items:center;gap:18px;text-align:left;min-height:64px;padding:10px 18px;border:2px solid #f0d2ac;border-radius:16px;background:#fff;color:var(--ink);font:400 15px/1.35 Onest,system-ui,sans-serif;cursor:pointer}.lvs button:hover{border-color:var(--or);background:var(--cream)}.lvs b{font-size:28px;font-weight:800;color:var(--btn);width:46px;flex:none}.lvs strong{display:block;font-size:17px}
+.quiz [tabindex]:focus{outline:0}.lvs{display:grid;gap:10px}.lvs button{display:flex;align-items:center;gap:18px;text-align:left;min-height:64px;padding:10px 18px;border:2px solid #f0d2ac;border-radius:16px;background:#fff;color:var(--ink);font:400 15px/1.35 Onest,system-ui,sans-serif;cursor:pointer}.lvs button:hover{border-color:var(--or);background:var(--cream)}.lvs b{font-size:28px;font-weight:800;color:var(--big);width:46px;flex:none}.lvs strong{display:block;font-size:17px}
 .bk{margin-top:auto;padding-top:14px}.bk button{border:0;background:none;padding:10px 0;min-height:44px;font:500 16px Onest,system-ui,sans-serif;color:var(--mute);text-decoration:underline;cursor:pointer}
-.err{margin-top:14px;border-bottom:0}.err summary{font-size:17px;padding:12px 40px 12px 0}.err summary::after{top:2px}.err ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.err b{color:var(--btn)}.err small{display:block;color:var(--mute);font-size:15px}
-.lv{font-size:76px;font-weight:800;line-height:1;color:var(--btn);margin:6px 0 12px}.quiz .cta{justify-content:flex-start}
+.err{margin-top:14px;border-bottom:0}.err summary{font-size:17px;padding:12px 40px 12px 0}.err summary::after{top:2px}.err ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.err b{color:var(--txt)}.err small{display:block;color:var(--mute);font-size:15px}
+.lv{font-size:76px;font-weight:800;line-height:1;color:var(--big);margin:6px 0 12px}.quiz .cta{justify-content:flex-start}
 @media(max-width:900px){.tw{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="test"><div class="in tw">
@@ -174,7 +174,7 @@ nav{display:none;position:absolute;top:73px;left:0;right:0;background:var(--crea
 
 <style>
 #ifadeler{background:var(--peach)}.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
-.ph div{background:var(--paper);border-radius:22px 22px 22px 0;padding:24px}.ph b{font-size:25px;line-height:1.1;letter-spacing:-.02em;display:block}.ph span{display:block;margin:8px 0 14px;color:var(--btn);font-weight:700}.ph em{font-style:normal;color:var(--mute)}
+.ph div{background:var(--paper);border-radius:22px 22px 22px 0;padding:24px}.ph b{font-size:25px;line-height:1.1;letter-spacing:-.02em;display:block}.ph span{display:block;margin:8px 0 14px;color:var(--txt);font-weight:700}.ph em{font-style:normal;color:var(--mute)}
 @media(max-width:980px){.ph{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.ph{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="ifadeler"><div class="in">
@@ -212,7 +212,7 @@ nav{display:none;position:absolute;top:73px;left:0;right:0;background:var(--crea
 </div></div></section>
 
 <style>
-.fa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}details{border-bottom:2px solid #f3d3a8}summary{cursor:pointer;font-weight:700;font-size:20px;padding:20px 44px 20px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:30px;font-weight:500;color:var(--btn)}details[open] summary::after{content:"–"}details p{padding:0 40px 22px 0;color:var(--mute)}
+.fa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}details{border-bottom:2px solid #f3d3a8}summary{cursor:pointer;font-weight:700;font-size:20px;padding:20px 44px 20px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:30px;font-weight:500;color:var(--txt)}details[open] summary::after{content:"–"}details p{padding:0 40px 22px 0;color:var(--mute)}
 @media(max-width:860px){.fa{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="suallar"><div class="in fa"><h2>Ən çox soruşulanlar</h2><div>
@@ -270,8 +270,8 @@ const K=[
 const cards=()=>{$('cards').innerHTML=K.map(([n,c,w])=>`<article class="card ${c}"><h3>${n}</h3><p>${w}</p><a class="btn" data-m="Salam! “${n}” paketi ilə maraqlanıram, dərslərə ${forma} qoşulmaq istəyirəm. Qiyməti və saatları yaza bilərsiniz?">${ic}Yazılmaq istəyirəm</a></article>`).join('');link($('cards'))};cards();
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{forma=b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('forma').value=forma;cards()});
 $('kurs').innerHTML=[...K.map(k=>k[0]),'Səviyyə analizi'].map(x=>`<option>${x}</option>`).join('');
-const T=[['Ləman','L','#ffa12e','#17120e','Situational English proqramının yaradıcısı'],['Səbinə','S','#f4480b','#fff','İngilis dilini əylənərək öyrədir'],['Bahadur','B','#17120e','#fff','Native müəllimdir']];
-$('te').innerHTML=T.map(([n,l,bg,fg,r])=>`<article><svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="230" fill="#ffdcb3"/><path d="M0 180c90-40 190-34 270-8s100 10 130 0v58H0Z" fill="#ffc877"/><path d="M138 206c8-14 12-24 13-38a88 88 0 1 1 40 22c-18 12-34 16-53 16Z" fill="${bg}"/><text x="207" y="145" fill="${fg}">${l}</text></svg><div><h3>${n} müəllim</h3><p>${r}</p><a class="btn line" data-m="Salam! ${n} müəllimin dərsinə yazılmaq istəyirəm. Yer var?">${ic}Dərsinə yazıl</a></div></article>`).join('');
+const T=[['Ləman','L','#ffbf57','#17120e','Situational English proqramının yaradıcısı'],['Səbinə','S','#ff8c0a','#fff','İngilis dilini əylənərək öyrədir'],['Bahadur','B','#17120e','#fff','Native müəllimdir']];
+$('te').innerHTML=T.map(([n,l,bg,fg,r])=>`<article><svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="230" fill="#ffdcb3"/><path d="M0 180c90-40 190-34 270-8s100 10 130 0v58H0Z" fill="#ffcf87"/><path d="M138 206c8-14 12-24 13-38a88 88 0 1 1 40 22c-18 12-34 16-53 16Z" fill="${bg}"/><text x="207" y="145" fill="${fg}">${l}</text></svg><div><h3>${n} müəllim</h3><p>${r}</p><a class="btn line" data-m="Salam! ${n} müəllimin dərsinə yazılmaq istəyirəm. Yer var?">${ic}Dərsinə yazıl</a></div></article>`).join('');
 // hər sual: [cümlə, düz cavab, səhv, səhv]; variantların yeri aşağıda qarışdırılır
 const L={
 A1:['Yeni başlayanlar','Özünü təqdim etmək, sadə cümlələr',[
