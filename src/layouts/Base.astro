@@ -57,8 +57,10 @@ const og = new URL(asset('/logo/og.png'), Astro.site);
     <FloatingButtons />
     <script>
       import { startBgWords } from '../scripts/bgwords';
+      import { startTouchHover } from '../scripts/touch';
       const words = document.getElementById('bgwords');
       if (words instanceof HTMLCanvasElement) startBgWords(words);
+      startTouchHover();
 
       // Bölmələr ekrana girəndə açılır; sonra sinif silinir ki, kartların hover hərəkəti gecikməsin
       const io = new IntersectionObserver((entries) => entries.forEach((e) => {
