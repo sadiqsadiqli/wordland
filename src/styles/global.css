@@ -1,0 +1,32 @@
+@import "@fontsource-variable/onest";
+:root{color-scheme:light;--font:"Onest Variable","Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.28,.11,.32,1);--spring:cubic-bezier(.34,1.56,.64,1);--paper-t:rgb(255 253 250/.8);--net:255 140 10;--shadow:0 22px 44px -22px rgb(140 70 0/.45);--cream:#fff4e6;--paper:#fffdfa;--ink:#17120e;--mute:#5f5148;--or:#ff8c0a;--btn:#ff8c0a;--txt:#b45a00;--big:#e27200;--amber:#ffbf57;--go:linear-gradient(120deg,#ffc23d,#ff9a1a 55%,#ff8500);--ga:linear-gradient(120deg,#ffdd8a,#ffb63f);--gp:linear-gradient(120deg,#ffebc9,#ffd19a);--peach:#ffdcb3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.55 var(--font);overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:22px;letter-spacing:-.015em}p{margin:0}a{color:inherit}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
+.lead{color:var(--mute);max-width:60ch;margin-top:16px;font-size:18px}
+
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.sprite{position:absolute}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;z-index:99;left:12px;top:12px;width:auto;height:auto;clip-path:none;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px}
+
+/* Düymələr: ox işarəsi, üzərinə gələndə qalxır və işıq zolağı keçir */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:0;border-radius:14px;background:var(--go);color:var(--ink);font:700 16px/1.2 var(--font);text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease),color .2s var(--ease)}
+.btn::after{content:"→";transition:transform .25s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255/.45) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -14px rgb(140 70 0/.7)}.btn:hover::after{transform:translateX(4px)}.btn:hover::before{transform:translateX(120%);transition:transform .7s var(--ease)}.btn:active{transform:none}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark::before,.btn.line::before{opacity:.35}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+
+/* Fondakı şəbəkə */
+#bgnet{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* Kaydırdıqca açılan bölmələr (JS işləməsə, hər şey onsuz da görünür) */
+html.js .reveal{opacity:0;transform:translateY(24px)}
+html.js .reveal.is-in{opacity:1;transform:none;transition:opacity .9s calc(var(--i,0)*.09s) var(--ease),transform .9s calc(var(--i,0)*.09s) var(--ease)}
+@media(prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none}}
