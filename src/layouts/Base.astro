@@ -49,16 +49,16 @@ const og = new URL(asset('/logo/og.png'), Astro.site);
   <body>
     <Sprite />
     <Loader />
-    <canvas id="bgnet" aria-hidden="true"></canvas>
+    <canvas id="bgwords" aria-hidden="true"></canvas>
     <a class="skip sr-only" href="#top">Məzmuna keç</a>
     <Header />
     <main id="top"><slot /></main>
     <Footer />
     <FloatingButtons />
     <script>
-      import { startBgNet } from '../scripts/bgnet';
-      const net = document.getElementById('bgnet');
-      if (net instanceof HTMLCanvasElement) startBgNet(net);
+      import { startBgWords } from '../scripts/bgwords';
+      const words = document.getElementById('bgwords');
+      if (words instanceof HTMLCanvasElement) startBgWords(words);
 
       // Bölmələr ekrana girəndə açılır; sonra sinif silinir ki, kartların hover hərəkəti gecikməsin
       const io = new IntersectionObserver((entries) => entries.forEach((e) => {
