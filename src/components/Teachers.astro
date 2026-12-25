@@ -1,4 +1,5 @@
 ---
+import Avatar from './Avatar.astro';
 import { TEACHERS, wa } from '../lib/site';
 ---
 <section class="band" id="muellimler"><div class="in">
@@ -8,7 +9,7 @@ import { TEACHERS, wa } from '../lib/site';
       <article class="reveal" style={`--i:${i}`}>
         <div class="te__pic">
           <svg class="te__wave" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24c90-40 190-34 270-8s100 10 130 0v44H0Z" fill="#ffcf87" /></svg>
-          <svg class="te__b" viewBox="116 8 184 204" aria-hidden="true"><path d="M138 206c8-14 12-24 13-38a88 88 0 1 1 40 22c-18 12-34 16-53 16Z" fill={t.bubble} /><text x="207" y="145" fill={t.letter}>{t.name[0]}</text></svg>
+          <Avatar who={t.avatar} bubble={t.bubble} label={`${t.name} müəllimin cizgi portreti`} />
           <p class="te__say">{t.say}</p>
         </div>
         <div class="te__txt"><h3>{t.name} müəllim</h3><p>{t.role}</p>
@@ -23,15 +24,14 @@ import { TEACHERS, wa } from '../lib/site';
 .te article{border-radius:28px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 .te__pic{position:relative;height:214px;container-type:inline-size;background:var(--gp);overflow:hidden}
 .te__wave{position:absolute;left:0;bottom:0;width:100%;height:64px}
-.te__b{position:absolute;left:50%;top:50%;height:176px;margin:-88px 0 0 -79px;transform-origin:20% 100%;transition:transform .55s var(--spring)}
-.te__b text{font:800 104px var(--font);text-anchor:middle}
+.te__b{position:absolute;left:50%;top:50%;height:198px;margin:-99px 0 0 -89px;transform-origin:20% 100%;transition:transform .55s var(--spring)}
 .te__say{position:absolute;right:16px;top:50%;width:min(60cqw,300px);padding:14px 16px;border-radius:20px 20px 20px 4px;background:#fff;color:var(--ink);font-size:16px;font-weight:600;line-height:1.35;box-shadow:0 14px 30px -16px rgb(120 60 0/.55);opacity:0;visibility:hidden;transform:translateY(-50%) scale(.4);transform-origin:0 100%;transition:opacity .2s,transform .45s var(--spring),visibility 0s .2s}
 .te__say::before{content:"";position:absolute;left:-13px;bottom:0;width:20px;height:18px;background:#fff;clip-path:path("M20 0C18 9 10 16 0 18h20Z")}
 .te__txt{padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px;flex:1}.te h3{font-size:28px;transition:color .25s var(--ease)}.te__txt p{color:var(--mute);margin-bottom:12px}.te .btn{margin-top:auto}
-/* Üzərinə gələndə (telefonda ekranın ortasına çatanda, .is-mid) hərf kənara çəkilir, müəllim "danışır" */
+/* Üzərinə gələndə (telefonda ekranın ortasına çatanda, .is-mid) portret kənara çəkilir, müəllim "danışır" */
 .te article:is(:hover,:focus-within,.is-mid){box-shadow:var(--shadow)}.te article:is(:hover,.is-mid){transform:translateY(-6px)}.te article:is(:hover,.is-mid) h3{color:var(--txt)}
-.te article:is(:hover,:focus-within,.is-mid) .te__b{transform:translateX(calc(-50cqw + 92px)) scale(.56) rotate(-6deg)}
+.te article:is(:hover,:focus-within,.is-mid) .te__b{transform:translateX(calc(-50cqw + 88px)) scale(.62)}
 .te article:is(:hover,:focus-within,.is-mid) .te__say{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .2s .1s,transform .5s .1s var(--spring)}
-@container (max-width:300px){.te article .te__say{font-size:14px;padding:11px 13px;right:10px;width:64cqw}.te article:is(:hover,:focus-within,.is-mid) .te__b{transform:translateX(calc(-50cqw + 88px)) scale(.4) rotate(-6deg)}}
+@container (max-width:300px){.te article .te__say{font-size:14px;padding:11px 13px;right:10px;width:64cqw}.te article:is(:hover,:focus-within,.is-mid) .te__b{transform:translateX(calc(-50cqw + 80px)) scale(.46)}}
 @media(max-width:860px){.te{grid-template-columns:minmax(0,1fr)}}
 </style>
