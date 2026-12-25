@@ -6,12 +6,16 @@ import { INSTAGRAM } from '../lib/site';
   <a class="logo" href="#top" aria-label="Wordland, səhifənin əvvəli"><Logo id="f" tagline /></a>
   <div class="ftr__links"><a href="#kurslar">Kurslar</a><a href="#proqram">Proqram</a><a href="#suallar">Suallar</a><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></div>
   <span>© {new Date().getFullYear()} Wordland</span>
+  <p class="ftr__by"><a href="https://sadigsadigli.com" target="_blank" rel="noopener">Sadiq Sadiqli</a> tərəfindən hazırlanıb</p>
 </div></footer>
 <style is:global>
-  .ftr { background: var(--ink); color: #fff; padding: 44px max(5vw, 18px) 100px; }
+  .ftr { background: var(--ink); color: #fff; padding: 44px max(5vw, 18px) 34px; }
   .ftr .in { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between; }
   .ftr .logo { color: #fff; } .ftr .logo svg { height: 66px; }
   .ftr__links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
   .ftr__links a { text-decoration: none; background: linear-gradient(#ffb63f, #ffb63f) 0 100% / 0 2px no-repeat; padding: 4px 0; transition: background-size .3s var(--ease), color .2s; }
   .ftr__links a:hover { color: #ffb63f; background-size: 100% 2px; }
+  /* Sağ aşağı künc: WhatsApp düyməsinin altında qalmasın deyə sağdan yer saxlanılır */
+  .ftr__by { flex-basis: 100%; margin-top: 26px; padding-right: max(0px, 92px - max(5vw, 18px)); text-align: right; font-size: 14px; color: rgb(255 255 255 / .75); }
+  .ftr__by a { color: #ffb63f; font-weight: 600; text-underline-offset: 3px; }
 </style>
