@@ -32,10 +32,10 @@ export const COURSES: { name: string; tone?: 'hot' | 'ink'; text: string }[] = [
 
 // say: kartın üzərinə gələndə danışıq balonunda görünən söz
 export const TEACHERS = [
-  { name: 'Ləman', role: 'Situational English proqramının yaradıcısı', say: 'Tapşırığı etmisən? Etməmisənsə, narahat olma, gəl birlikdə baxaq.', bubble: 'url(#ga)', letter: '#17120e' },
-  { name: 'Səbinə', role: 'İngilis dilini əylənərək öyrədir', say: 'Əvvəl çörəyini ye, sonra Present Perfect. Ac qarına qrammatika olmaz!', bubble: 'url(#go)', letter: '#fff' },
-  { name: 'Bahadur', role: 'Native müəllimdir', say: 'Xaricdə heç kim məndən qayda soruşmadı. Just speak, you’ll be fine!', bubble: '#17120e', letter: '#fff' },
-];
+  { name: 'Ləman', role: 'Situational English proqramının yaradıcısı', say: 'Tapşırığı etmisən? Etməmisənsə, narahat olma, gəl birlikdə baxaq.', avatar: 'leman', bubble: 'url(#ga)' },
+  { name: 'Səbinə', role: 'İngilis dilini əylənərək öyrədir', say: 'Əvvəl çörəyini ye, sonra Present Perfect. Ac qarına qrammatika olmaz!', avatar: 'sebine', bubble: 'url(#go)' },
+  { name: 'Bahadur', role: 'Native müəllimdir', say: 'Xaricdə heç kim məndən qayda soruşmadı. Just speak, you’ll be fine!', avatar: 'bahadur', bubble: '#fffaf2' },
+] as const;
 
 export const REVIEWS = [
   { text: '“Möhtəşəm tədris və gülərüz komanda.”', from: '“Niyə məhz Wordland?” videosuna şərh' },
